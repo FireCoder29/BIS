@@ -689,10 +689,262 @@
         width: 100%
       }
     }
+
+
+    /* =====================================
+   SMOOTH TRANSPARENT ABOUT INTRO
+===================================== */
+
+#about-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 1.2s ease,
+        visibility 1.2s ease;
+
+    animation: aboutIntroOpen 1.2s ease forwards;
+}
+
+#about-intro.hide-intro {
+    opacity: 0;
+    visibility: hidden;
+
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+
+    pointer-events: none;
+
+    animation: none;
+}
+
+@keyframes aboutIntroOpen {
+    to {
+        opacity: 1;
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        visibility: visible;
+    }
+}
+
+.about-intro-background,
+.about-intro-overlay {
+    display: none;
+}
+
+/* CONTENT */
+
+.about-intro-content {
+    width: 100%;
+    max-width: 850px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    color: #25343b;
+}
+
+/* SCHOOL NAME */
+
+.about-intro-school {
+    color: #438a98;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    opacity: 0;
+    transform: translateY(15px);
+
+    animation: aboutContentReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+/* GOLD LINE */
+
+.about-intro-line {
+    width: 65px;
+    height: 3px;
+    margin: 22px 0;
+
+    background: #d7ad5b;
+
+    transform: scaleX(0);
+    transform-origin: center;
+
+    animation: aboutLineReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+/* HEADING */
+
+.about-intro-content h1 {
+    margin: 0;
+
+    color: #25343b;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    opacity: 0;
+    transform: translateY(25px);
+
+    animation: aboutContentReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+/* DESCRIPTION */
+
+.about-intro-content p {
+    max-width: 520px;
+    margin-top: 18px;
+
+    color: #52646a;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    opacity: 0;
+    transform: translateY(18px);
+
+    animation: aboutContentReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+}
+
+
+
+.about-intro-bottom {
+    display: none;
+}
+
+/* ANIMATIONS */
+
+@keyframes aboutContentReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aboutLineReveal {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+    .about-intro-content {
+        padding: 20px;
+    }
+
+    .about-intro-school {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .about-intro-content h1 {
+        font-size: 42px;
+    }
+
+    .about-intro-content p {
+        font-size: 14px;
+    }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    #about-intro,
+    #about-intro * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    #about-intro {
+        opacity: 1;
+        visibility: visible;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
+
+    .about-intro-school,
+    .about-intro-content h1,
+    .about-intro-content p,
+    .about-intro-breadcrumb {
+        opacity: 1;
+        transform: none;
+    }
+
+    .about-intro-line {
+        transform: scaleX(1);
+    }
+}
+
+/* PREVENT PAGE FLASH BEFORE INTRO */
+
+#about-intro {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+
+html.about-intro-active body {
+    overflow: hidden;
+}
   </style>
 </head>
 
 <body>
+
+<!-- OUR LOCATION PAGE INTRO -->
+<div id="about-intro">
+
+    <div class="about-intro-background"></div>
+    <div class="about-intro-overlay"></div>
+
+    <div class="about-intro-content">
+
+        <span class="about-intro-school">
+            BENCHMARK INTERNATIONAL SCHOOL
+        </span>
+
+        <div class="about-intro-line"></div>
+
+        <h1>OUR LOCATION</h1>
+
+        <p>
+            Explore our campuses and discover where learning,
+            growth and excellence come together.
+        </p>
+
+
+    </div>
+
+    <div class="about-intro-bottom">
+        <span>BENCHMARK INTERNATIONAL SCHOOL</span>
+        <span>EST. 2026</span>
+    </div>
+
+</div>
+
+
   <div class="topline">
     <div class="container topline-inner"><span>Benchmark International School · Tongi, Gazipur</span><span>Quality
         education · Character · Leadership</span></div>
@@ -869,6 +1121,40 @@
       }
     });
   </script>
+
+  <script>
+(function () {
+
+    const intro = document.getElementById("about-intro");
+
+    if (!intro) return;
+
+    function startIntro() {
+
+        setTimeout(function () {
+
+            intro.classList.add("hide-intro");
+
+            document.documentElement.classList.remove("about-intro-active");
+
+            setTimeout(function () {
+                intro.remove();
+            }, 1300);
+
+        }, 3200);
+
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startIntro);
+    } else {
+        startIntro();
+    }
+
+})();
+</script>
+
+
 </body>
 
 </html>

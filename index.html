@@ -2041,8 +2041,188 @@
     }
 }
 
+
+/* =========================================
+   HOME PAGE INTRO — SAME AS INNER PAGES
+========================================= */
+
+#home-page-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 999999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+        opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 1.2s ease,
+        visibility 1.2s ease;
+}
+
+#home-page-intro.show-intro {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+#home-page-intro.hide-intro {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+}
+
+/* CONTENT */
+
+.home-page-intro-content {
+    width: 100%;
+    max-width: 850px;
+    padding: 30px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    color: #25343b;
+}
+
+/* SCHOOL NAME */
+
+.home-page-intro-school {
+    color: #438a98;
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+
+    opacity: 0;
+    transform: translateY(15px);
+}
+
+/* GOLD LINE */
+
+.home-page-intro-line {
+    width: 65px;
+    height: 3px;
+    margin: 22px 0;
+
+    background: #d7ad5b;
+
+    transform: scaleX(0);
+    transform-origin: center;
+}
+
+/* HEADING */
+
+.home-page-intro-content h1 {
+    margin: 0;
+
+    color: #25343b;
+
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(45px, 7vw, 75px);
+    font-weight: 800;
+    letter-spacing: 2px;
+
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+/* DESCRIPTION */
+
+.home-page-intro-content p {
+    max-width: 520px;
+    margin-top: 18px;
+
+    color: #52646a;
+
+    font-size: 16px;
+    line-height: 1.8;
+
+    opacity: 0;
+    transform: translateY(18px);
+}
+
+/* ANIMATIONS */
+
+#home-page-intro.show-intro .home-page-intro-school {
+    animation: homeContentReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+}
+
+#home-page-intro.show-intro .home-page-intro-line {
+    animation: homeLineReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+#home-page-intro.show-intro .home-page-intro-content h1 {
+    animation: homeContentReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+}
+
+#home-page-intro.show-intro .home-page-intro-content p {
+    animation: homeContentReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+}
+
+@keyframes homeContentReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes homeLineReveal {
+    to {
+        transform: scaleX(1);
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+    .home-page-intro-content {
+        padding: 20px;
+    }
+
+    .home-page-intro-school {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .home-page-intro-content h1 {
+        font-size: 42px;
+    }
+
+    .home-page-intro-content p {
+        font-size: 14px;
+    }
+}
+
+/* PREVENT PAGE SCROLL */
+
+html.home-page-intro-active body {
+    overflow: hidden;
+}
   </style>
 
+<script>
+document.documentElement.classList.add("home-page-intro-active");
+</script>
   
 </head>
 
@@ -2078,6 +2258,28 @@
         <div class="bis-intro-line"></div>
 
     </div>
+</div>
+
+<!-- HOME PAGE OPENING INTRO -->
+
+<div id="home-page-intro">
+
+    <div class="home-page-intro-content">
+
+        <span class="home-page-intro-school">
+            BENCHMARK INTERNATIONAL SCHOOL
+        </span>
+
+        <div class="home-page-intro-line"></div>
+
+        <h1>HOME</h1>
+
+        <p>
+            Building knowledge, character, and a brighter future.
+        </p>
+
+    </div>
+
 </div>
   <!-- =====================================
        TOP INFORMATION BAR
@@ -3087,6 +3289,59 @@ document.addEventListener("DOMContentLoaded", function () {
     }, 2800);
 
 });
+</script>
+
+<script>
+(function () {
+
+    const openingIntro = document.getElementById("bis-intro");
+    const homeIntro = document.getElementById("home-page-intro");
+
+    if (!homeIntro) return;
+
+    function showHomeIntro() {
+
+        homeIntro.classList.add("show-intro");
+
+        setTimeout(function () {
+
+            homeIntro.classList.add("hide-intro");
+
+            document.documentElement.classList.remove(
+                "home-page-intro-active"
+            );
+
+            setTimeout(function () {
+                homeIntro.remove();
+            }, 1300);
+
+        }, 3200);
+
+    }
+
+    // Wait for the original BIS opening intro to finish.
+    if (openingIntro) {
+
+        const observer = new MutationObserver(function () {
+
+            if (!document.body.contains(openingIntro)) {
+                observer.disconnect();
+
+                setTimeout(showHomeIntro, 300);
+            }
+
+        });
+
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+
+    } else {
+        showHomeIntro();
+    }
+
+})();
 </script>
 
 

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,6 +7,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Photo Gallery | Benchmark International School</title>
+
+  <!-- INTRO ACTIVATION: PREVENT PAGE FLASH -->
+  <script>
+    document.documentElement.classList.add("about-intro-active");
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -676,10 +682,259 @@
         max-width: 92vw;
       }
     }
+
+
+    /* =====================================
+       SMOOTH TRANSPARENT GALLERY INTRO
+    ===================================== */
+
+    #about-intro {
+      position: fixed;
+      inset: 0;
+      z-index: 999999;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      background: rgba(255, 255, 255, 0.15);
+
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+
+      animation: galleryIntroOpen 1.2s
+        cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+      transition:
+        opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+        backdrop-filter 1.2s ease,
+        visibility 1.2s ease;
+    }
+
+    #about-intro.hide-intro {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+
+      animation: none;
+    }
+
+    @keyframes galleryIntroOpen {
+      from {
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+      }
+
+      to {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+    }
+
+    .about-intro-background,
+    .about-intro-overlay {
+      display: none;
+    }
+
+    /* CONTENT */
+
+    .about-intro-content {
+      width: 100%;
+      max-width: 850px;
+      padding: 30px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      color: #25343b;
+    }
+
+    /* SCHOOL NAME */
+
+    .about-intro-school {
+      color: #438a98;
+
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+
+      opacity: 0;
+      transform: translateY(15px);
+
+      animation: aboutContentReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+    }
+
+    /* GOLD LINE */
+
+    .about-intro-line {
+      width: 65px;
+      height: 3px;
+      margin: 22px 0;
+
+      background: #d7ad5b;
+
+      transform: scaleX(0);
+      transform-origin: center;
+
+      animation: aboutLineReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    /* HEADING */
+
+    .about-intro-content h1 {
+      margin: 0;
+
+      color: #25343b;
+
+      font-family: 'Manrope', sans-serif;
+      font-size: clamp(45px, 7vw, 75px);
+      font-weight: 800;
+      letter-spacing: 2px;
+
+      opacity: 0;
+      transform: translateY(25px);
+
+      animation: aboutContentReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.55s forwards;
+    }
+
+    /* DESCRIPTION */
+
+    .about-intro-content p {
+      max-width: 520px;
+      margin-top: 18px;
+
+      color: #52646a;
+
+      font-size: 16px;
+      line-height: 1.8;
+
+      opacity: 0;
+      transform: translateY(18px);
+
+      animation: aboutContentReveal 1s cubic-bezier(0.22, 1, 0.36, 1) 0.8s forwards;
+    }
+
+
+
+    .about-intro-bottom {
+      display: none;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes aboutContentReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes aboutLineReveal {
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 576px) {
+      .about-intro-content {
+        padding: 20px;
+      }
+
+      .about-intro-school {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .about-intro-content h1 {
+        font-size: 42px;
+      }
+
+      .about-intro-content p {
+        font-size: 14px;
+      }
+    }
+
+    /* REDUCED MOTION */
+
+    @media (prefers-reduced-motion: reduce) {
+      #about-intro,
+      #about-intro * {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      #about-intro {
+        opacity: 1;
+        visibility: visible;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+      }
+
+.about-intro-school,
+.about-intro-content h1,
+.about-intro-content p {
+        opacity: 1;
+        transform: none;
+      }
+
+      .about-intro-line {
+        transform: scaleX(1);
+      }
+    }
+
+    /* LOCK PAGE SCROLL WHILE INTRO IS VISIBLE */
+
+    html.about-intro-active body {
+      overflow: hidden;
+    }
+
   </style>
 </head>
 
 <body>
+
+  <!-- GALLERY PAGE INTRO -->
+
+  <div id="about-intro">
+
+    <div class="about-intro-background"></div>
+    <div class="about-intro-overlay"></div>
+
+    <div class="about-intro-content">
+
+      <span class="about-intro-school">
+        BENCHMARK INTERNATIONAL SCHOOL
+      </span>
+
+      <div class="about-intro-line"></div>
+
+      <h1>OUR GALLERY</h1>
+
+      <p>
+        Explore the memorable moments, achievements,
+        activities and experiences of our school community.
+      </p>
+
+
+    </div>
+
+    <div class="about-intro-bottom">
+      <span>BENCHMARK INTERNATIONAL SCHOOL</span>
+      <span>EST. 2026</span>
+    </div>
+
+  </div>
 
   <!-- HEADER -->
 
@@ -820,7 +1075,7 @@
           </div>
         </a>
 
-         <!-- PHOTO 08 -->
+        <!-- PHOTO 08 -->
 
         <a href="images/public_speaking.png" class="gallery-item">
           <img src="images/public_speaking.png" alt="Public Speaking & Presentation" loading="lazy">
@@ -1046,6 +1301,43 @@
         menuToggle.setAttribute("aria-label", "Open navigation menu");
       }
     });
+  </script>
+
+  <!-- GALLERY INTRO SCRIPT -->
+
+  <script>
+    (function () {
+
+      const intro = document.getElementById("about-intro");
+
+      if (!intro) {
+        document.documentElement.classList.remove("about-intro-active");
+        return;
+      }
+
+      function startIntro() {
+
+        setTimeout(function () {
+
+          intro.classList.add("hide-intro");
+
+          document.documentElement.classList.remove("about-intro-active");
+
+          setTimeout(function () {
+            intro.remove();
+          }, 1300);
+
+        }, 3200);
+
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", startIntro);
+      } else {
+        startIntro();
+      }
+
+    })();
   </script>
 
 
