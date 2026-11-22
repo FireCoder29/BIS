@@ -1412,45 +1412,61 @@
       margin-right: 5px;
     }
 
-    .footer-bottom {
-      padding: 20px 0;
-      border-top: 1px solid #334e68;
-      text-align: center;
-    }
 
-    .footer-bottom p {
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 13px;
-    }
+/* =========================================
+   FOOTER COPYRIGHT & DEVELOPER CREDIT
+========================================= */
 
-    .footer-bottom {
-      position: relative;
-    }
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
 
-    .footer-credit {
-      position: absolute;
-      right: 0;
-      bottom: 20px;
-      margin: 0;
-      color: #cbd5e1;
-      font-size: 11px;
-      opacity: 0.85;
-    }
+  width: 100%;
+  padding: 20px 0;
 
-    .footer-credit span {
-      color: #ffffff;
-      font-weight: 600;
-    }
+  border-top: 1px solid #334e68;
+}
 
-    @media (max-width: 600px) {
-      .footer-credit {
-        position: static;
-        margin-top: 8px;
-        text-align: center;
-      }
-    }
+.footer-bottom p {
+  margin: 0;
+  color: #cbd5e1;
+  font-size: 13px;
+}
 
+.footer-credit {
+  color: #94a3b8 !important;
+  font-size: 11px !important;
+  text-align: right;
+  opacity: 0.85;
+  white-space: nowrap;
+}
+
+.footer-credit span {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Responsive footer alignment */
+@media (max-width: 780px) {
+  .footer-bottom {
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
+
+  .footer-bottom p,
+  .footer-credit {
+    text-align: center;
+    line-height: 1.6;
+  }
+
+  .footer-credit {
+    white-space: normal;
+  }
+}
     /* Search result highlight */
 
     .search-result {
@@ -3018,11 +3034,11 @@ document.documentElement.classList.add("home-page-intro-active");
 
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
+        <a href="gallery.html">Photo Gallery</a>
         <a href="admission.html">Admission</a>
         <a href="index.html#management">School Management</a>
         <a href="index.html#notice">Notice Board</a>
         <a href="contact.html">Our Location</a>
-
       </div>
 
       <!-- Branch Information -->
@@ -3088,16 +3104,30 @@ document.documentElement.classList.add("home-page-intro-active");
 
       </div>
 
-      <!-- Copyright -->
 
-      <div class="footer-bottom">
+<!-- =========================================
+     FOOTER COPYRIGHT & DEVELOPER CREDIT
+========================================= -->
 
-        <p>
-          &copy; <span id="footer-year"></span>
-          Benchmark International School. All rights reserved.
-        </p>
+</div> <!-- End of footer-container -->
 
-      </div>
+<div class="footer-bottom">
+
+  <!-- School Copyright -->
+  <p>
+    &copy; <span id="footer-year"></span>
+    Benchmark International School. All rights reserved.
+  </p>
+
+  <!-- Website Developer Credit -->
+  <p class="footer-credit">
+    Designed &amp; Developed by
+    <span>Arham Ishtiyaque</span>
+  </p>
+
+</div>
+</footer>
+
 
   </footer>
 

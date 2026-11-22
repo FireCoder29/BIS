@@ -437,24 +437,72 @@
       margin-bottom: 3px;
     }
 
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, .10);
-    }
 
-    .footer-bottom-inner {
-      width: min(var(--container), calc(100% - 40px));
-      min-height: 62px;
-      margin: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 15px;
-    }
+/* =================================================
+   FOOTER COPYRIGHT & DEVELOPER CREDIT
+================================================= */
 
-    .footer-bottom p {
-      color: #94a9ad;
-      font-size: 11px;
-    }
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, .10);
+}
+
+.footer-bottom-inner {
+  width: min(var(--container), calc(100% - 40px));
+  min-height: 62px;
+  margin: auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.footer-bottom p {
+  color: #94a9ad;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Developer Credit */
+
+.footer-credit {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.footer-credit span {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* Mobile Responsive Footer */
+
+@media (max-width: 700px) {
+/* COPYRIGHT & DEVELOPER CREDIT */
+.footer-bottom-inner {
+    min-height: auto;
+    padding: 17px 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+}
+
+.footer-bottom-inner p,
+.footer-credit {
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+}
+
+  .footer-bottom-inner p,
+  .footer-credit {
+    text-align: center;
+    white-space: normal;
+  }
+}
 
     /* =================================================
        TABLET
@@ -1112,9 +1160,9 @@
         <h3 style="color: #55d6c2">Quick Links</h3>
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
+        <a href="gallery.html">Photo Gallery</a>
         <a href="admission.html">Admission</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html">Contact Us</a>
+        <a href="contact.html">Our Location</a>
       </div>
 
       <div class="footer-column">
@@ -1160,15 +1208,27 @@
 
     </div>
 
-    <div class="footer-bottom">
-      <div class="footer-bottom-inner">
-        <p>
-          © <span id="footer-year"></span>
-          Benchmark International School. All rights reserved.
-        </p>
-        <p>Learn · Grow · Lead</p>
-      </div>
-    </div>
+   
+<!-- FOOTER COPYRIGHT & DEVELOPER CREDIT -->
+
+<div class="footer-bottom">
+  <div class="footer-bottom-inner">
+
+    <!-- School Copyright - Left Side -->
+    <p>
+      © <span id="footer-year"></span>
+      Benchmark International School. All rights reserved.
+    </p>
+
+    <!-- Developer Credit - Right Side -->
+    <p class="footer-credit">
+      Designed &amp; Developed by
+      <span>Arham Ishtiyaque</span>
+    </p>
+
+  </div>
+</div>
+
   </footer>
 
   <!-- IMAGE LIGHTBOX -->

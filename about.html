@@ -1513,36 +1513,63 @@ document.documentElement.classList.add("about-intro-active");
     }
 
 
-    .footer-bottom {
+/* =====================================================
+   FOOTER COPYRIGHT & DEVELOPER CREDIT
+===================================================== */
 
-      border-top:
-        1px solid rgba(255, 255, 255, .10);
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, .10);
+  padding: 19px 0;
+}
 
-      padding: 19px 0;
+.footer-bottom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
 
-    }
+.footer-bottom p {
+  margin: 0;
+  color: #9eb1b5;
+  font-size: 12px;
+  line-height: 1.6;
+}
 
+/* Website Developer Credit */
+.footer-credit {
+  text-align: right;
+  white-space: nowrap;
+}
 
-    .footer-bottom-inner {
+.footer-credit span {
+  color: #ffffff;
+  font-weight: 600;
+}
 
-      display: flex;
+/* =====================================================
+   RESPONSIVE FOOTER ALIGNMENT
+===================================================== */
 
-      justify-content: space-between;
+@media (max-width: 760px) {
 
-      gap: 15px;
+  .footer-bottom-inner {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+  }
 
-    }
+  .footer-bottom-inner p {
+    text-align: center;
+  }
 
+  .footer-credit {
+    white-space: normal;
+  }
 
-    .footer-bottom p {
-
-      color: #9eb1b5;
-
-      font-size: 12px;
-
-    }
-
-
+}
     /* =====================================================
        TABLET
     ===================================================== */
@@ -1940,34 +1967,33 @@ document.documentElement.classList.add("about-intro-active");
       }
 
 
-      /* FOOTER */
+     /* FOOTER */
 
-      .footer {
+.footer {
+    padding-top: 48px;
+}
 
-        padding-top: 48px;
+.footer-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-bottom: 42px;
+}
 
-      }
+/* Copyright & Developer Credit */
+.footer-bottom-inner {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+}
 
-
-      .footer-grid {
-
-        grid-template-columns: 1fr;
-
-        gap: 34px;
-
-        padding-bottom: 42px;
-
-      }
-
-
-      .footer-bottom-inner {
-
-        flex-direction: column;
-
-        align-items: flex-start;
-
-      }
-
+.footer-bottom-inner p,
+.footer-credit {
+    width: 100%;
+    text-align: center;
+    white-space: normal;
+}
     }
 
 
@@ -3231,6 +3257,10 @@ html.about-intro-active body {
           About Us
         </a>
 
+        <a href="gallery.html">
+          Photo Gallery
+        </a>
+
 
         <a href="admission.html">
           Admission
@@ -3238,7 +3268,7 @@ html.about-intro-active body {
 
 
         <a href="contact.html">
-          Contact Us
+          Our Location
         </a>
 
 
@@ -3360,37 +3390,31 @@ html.about-intro-active body {
     </div>
 
 
-    <!-- COPYRIGHT -->
+<!-- =========================================
+     FOOTER COPYRIGHT & DEVELOPER CREDIT
+========================================= -->
 
-    <div class="footer-bottom">
+<div class="footer-bottom">
 
+  <div class="container footer-bottom-inner">
 
-      <div class="container footer-bottom-inner">
+    <!-- School Copyright - Left Side -->
+    <p>
+      ©
+      <span id="footerYear">2026</span>
+      Benchmark International School.
+      All rights reserved.
+    </p>
 
+    <!-- Website Developer Credit - Right Side -->
+    <p class="footer-credit">
+      Designed &amp; Developed by
+      <span>Arham Ishtiyaque</span>
+    </p>
 
-        <p>
+  </div>
 
-          ©
-
-          <span id="footerYear">
-            2026
-          </span>
-
-          Benchmark International School.
-          All rights reserved.
-
-        </p>
-
-
-        <p>
-          Learn · Grow · Lead
-        </p>
-
-
-      </div>
-
-
-    </div>
+</div>
 
 
   </footer>
