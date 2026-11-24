@@ -18,8 +18,47 @@
     rel="stylesheet">
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script>
+(function () {
+
+    const navigation = performance.getEntriesByType("navigation")[0];
+
+    const isReload = navigation && navigation.type === "reload";
+
+    const hasVisited = sessionStorage.getItem("bis-visited");
+
+    const shouldShowIntro = isReload || !hasVisited;
+
+    if (shouldShowIntro) {
+
+        document.documentElement.classList.add("bis-intro-active");
+
+        sessionStorage.setItem("bis-visited", "true");
+
+    } else {
+
+        document.documentElement.classList.add("bis-intro-skip");
+
+    }
+
+})();
+</script>
 
   <style>
+    html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 110px;
+}
+
+
+html.about-intro-active,
+html.about-intro-active body {
+    overflow: hidden !important;
+    height: 100%;
+}
     /* =========================================
        1. GLOBAL STYLES
     ========================================= */
@@ -1882,6 +1921,16 @@
 /* =====================================
    BIS OPENING INTRO ANIMATION
 ===================================== */
+html.bis-intro-skip #bis-intro {
+    display: none !important;
+}
+
+html.bis-intro-active,
+html.bis-intro-active body {
+    overflow: hidden !important;
+    height: 100%;
+    overscroll-behavior: none;
+}
 
 #bis-intro {
     position: fixed;
@@ -2229,16 +2278,26 @@
     }
 }
 
-/* PREVENT PAGE SCROLL */
+/* =========================================
+   HOME INTRO — KEEP WEBSITE SCROLLABLE
+========================================= */
 
+/* The Home intro must never lock page scrolling */
+html.home-page-intro-active,
 html.home-page-intro-active body {
-    overflow: hidden;
+    overflow-y: auto !important;
+    height: auto !important;
+    overscroll-behavior-y: auto !important;
+}
+
+/* Allow scrolling through the Home intro overlay */
+#home-page-intro,
+#home-page-intro.show-intro {
+    pointer-events: none !important;
 }
   </style>
 
-<script>
-document.documentElement.classList.add("home-page-intro-active");
-</script>
+
   
 </head>
 
@@ -3034,11 +3093,11 @@ document.documentElement.classList.add("home-page-intro-active");
 
         <a href="index.html">Home</a>
         <a href="about.html">About Us</a>
-        <a href="gallery.html">Photo Gallery</a>
         <a href="admission.html">Admission</a>
         <a href="index.html#management">School Management</a>
         <a href="index.html#notice">Notice Board</a>
         <a href="contact.html">Our Location</a>
+
       </div>
 
       <!-- Branch Information -->
@@ -3287,59 +3346,71 @@ document.documentElement.classList.add("home-page-intro-active");
 
 
 <script>
-document.addEventListener("DOMContentLoaded", function () {
+(function () {
 
-    const intro = document.getElementById("bis-intro");
+    const intro = document.getElementById("about-intro");
 
     if (!intro) return;
 
-    const navigation = performance.getEntriesByType("navigation")[0];
-    const navigationType = navigation ? navigation.type : "navigate";
+    function startIntro() {
 
-    const hasPlayed = sessionStorage.getItem("bisIntroPlayed");
+        // Start closing the intro after 3.2 seconds
+        setTimeout(function () {
 
-    // Skip intro during normal navigation between pages.
-    if (hasPlayed === "true" && navigationType !== "reload") {
-        intro.remove();
-        return;
+            intro.classList.add("hide-intro");
+
+            // Remove the active intro state
+            document.documentElement.classList.remove("about-intro-active");
+
+            // Remove intro after fade-out animation
+            setTimeout(function () {
+
+                intro.remove();
+
+            }, 1300);
+
+        }, 3200);
+
     }
 
-    // Remember that the intro has played.
-    sessionStorage.setItem("bisIntroPlayed", "true");
+    if (document.readyState === "loading") {
 
-    // Play intro animation.
-    setTimeout(function () {
+        document.addEventListener("DOMContentLoaded", startIntro);
 
-        intro.classList.add("hide-intro");
+    } else {
 
-        setTimeout(function () {
-            intro.remove();
-        }, 1000);
+        startIntro();
 
-    }, 2800);
+    }
 
-});
+})();
+
+
 </script>
 
+
+
+
 <script>
+
 (function () {
 
+    const root = document.documentElement;
     const openingIntro = document.getElementById("bis-intro");
     const homeIntro = document.getElementById("home-page-intro");
 
-    if (!homeIntro) return;
-
     function showHomeIntro() {
+
+        root.classList.remove("bis-intro-active");
+
+        if (!homeIntro) return;
 
         homeIntro.classList.add("show-intro");
 
         setTimeout(function () {
 
+            homeIntro.classList.remove("show-intro");
             homeIntro.classList.add("hide-intro");
-
-            document.documentElement.classList.remove(
-                "home-page-intro-active"
-            );
 
             setTimeout(function () {
                 homeIntro.remove();
@@ -3349,31 +3420,42 @@ document.addEventListener("DOMContentLoaded", function () {
 
     }
 
-    // Wait for the original BIS opening intro to finish.
-    if (openingIntro) {
+    // Show opening intro only when required
+    if (openingIntro && !root.classList.contains("bis-intro-skip")) {
 
-        const observer = new MutationObserver(function () {
+        setTimeout(function () {
 
-            if (!document.body.contains(openingIntro)) {
-                observer.disconnect();
+            openingIntro.classList.add("hide-intro");
 
-                setTimeout(showHomeIntro, 300);
-            }
+            setTimeout(function () {
 
-        });
+                openingIntro.remove();
 
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true
-        });
+                showHomeIntro();
+
+            }, 950);
+
+        }, 3200);
 
     } else {
+
+        if (openingIntro) {
+            openingIntro.remove();
+        }
+
+        root.classList.remove("bis-intro-active");
+
         showHomeIntro();
+
     }
 
 })();
+
 </script>
 
+
+
+<script src="bis-search.js"></script>
 
 </body>
 

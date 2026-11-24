@@ -25,6 +25,15 @@ document.documentElement.classList.add("about-intro-active");
 
 
   <style>
+    html {
+  scroll-behavior: smooth;
+}
+
+[id] {
+  scroll-margin-top: 110px;
+}
+
+
     /* =====================================================
        RESET
     ===================================================== */
@@ -2364,9 +2373,15 @@ document.documentElement.classList.add("about-intro-active");
     pointer-events: auto;
 }
 
+/* ABOUT INTRO SCROLL LOCK */
+html.about-intro-active,
 html.about-intro-active body {
-    overflow: hidden;
+    overflow: hidden !important;
+    height: 100% !important;
+    overscroll-behavior: none;
 }
+
+
   </style>
 
 </head>
@@ -2461,6 +2476,7 @@ html.about-intro-active body {
 
       </a>
 
+      </form>
 
       <!-- MOBILE MENU -->
 
@@ -3257,10 +3273,6 @@ html.about-intro-active body {
           About Us
         </a>
 
-        <a href="gallery.html">
-          Photo Gallery
-        </a>
-
 
         <a href="admission.html">
           Admission
@@ -3268,7 +3280,7 @@ html.about-intro-active body {
 
 
         <a href="contact.html">
-          Our Location
+          Contact Us
         </a>
 
 
@@ -4047,6 +4059,7 @@ html.about-intro-active body {
 
   </script>
 
+
 <script>
 (function () {
 
@@ -4054,34 +4067,28 @@ html.about-intro-active body {
 
     if (!intro) return;
 
-    function startIntro() {
+    // Ensure the page remains scrollable
+    document.documentElement.classList.remove("about-intro-active");
 
+    // Start closing the intro after 3.2 seconds
+    setTimeout(function () {
+
+        intro.classList.add("hide-intro");
+
+        // Remove intro after the fade-out animation
         setTimeout(function () {
 
-            intro.classList.add("hide-intro");
+            intro.remove();
 
-            document.documentElement.classList.remove("about-intro-active");
+        }, 1300);
 
-            setTimeout(function () {
-                intro.remove();
-            }, 1300);
-
-        }, 3200);
-
-    }
-
-    if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", startIntro);
-    } else {
-        startIntro();
-    }
+    }, 3200);
 
 })();
 </script>
 
 
-
-
+<script src="bis-search.js"></script>
 </body>
 
 </html>
